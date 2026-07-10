@@ -1,0 +1,153 @@
+body{
+    background-color: #3d3d3d;
+    text-align: center;
+    direction: rtl;
+    margin: 0;
+}
+input{
+    outline: none;
+    border: none;
+    box-sizing: border-box;
+    width: 455px;
+    height: 35px;
+    padding: 0 25px;
+    margin-bottom: 15px;
+    font-size: 20px;
+    font-style: italic;
+    border-bottom-right-radius: 20px;
+    border-top-left-radius: 20px;
+    box-shadow: 2px 2px #c5c4c4;
+}
+img{
+    width: 40px;
+    height: 20px;
+    display: none;
+}
+.input-values{
+    margin: auto;
+    margin-top: 25px;
+    width: 490px;
+    height: 280px;
+    background: linear-gradient(to top right, #575757, #414141);
+    border-radius: 10px;
+    border: 1px solid #9c9c9c;
+    box-shadow: 0px 5px 10px rgba(231, 231, 231, 0.7);
+}
+.clicks{
+    display: inline-flex;
+    gap: 15px;
+}
+.confrim button{
+    width: 100px;
+    height: 30px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    background-color: #00ff0d;
+    margin-top: 5px;
+    transition: all 0.3s ease;
+}
+.confrim button:hover{
+    transform: scale(1.1);
+}
+.delete button{
+    width: 110px;
+    height: 30px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    background-color: #ff0000;
+    margin-top: 5px;
+    transition: all 0.3s ease;
+}
+.delete button:hover{
+    transform: scale(1.1);
+}
+
+.card-item {
+    margin: auto;
+    width: 500px;
+    height: 100px;
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 10px;
+    align-items: center;
+    gap: 20px;
+    background-color: #fff;
+    color: #000000;
+    font-weight: bold;
+}
+
+.card-item p {
+    margin: 0;
+    font-size: 18px;
+    color: #333;
+}
+
+.middle{
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+}
+
+.card-item.keshavarzi {
+    background-color: #5b9e37;
+    border-color: #4caf50;
+}
+
+.cardnum{
+    width: 100%;
+    height: 30px;
+    background-color: #c93434;
+    margin-bottom: 10px;
+    text-align: center;
+    padding-top: 2px;
+}
+
+.card-item.maskan {
+    background-color: #656565;
+    border-color: #9e9e9e;
+}
+
+.down button{
+    border: none;
+    width: 80px;
+    border-radius: 10px;
+    height: 20px;
+    background-color: #464646;
+    color: #a5a5a5;
+    cursor: pointer;
+    opacity: 0.8;
+}
+.down button:hover{
+    transform: scale(1.1);
+    opacity: 1;
+    box-shadow: 2px 1px 2px 1px wheat;
+    background-color: #000000;
+    color: #ffffff;
+}
+
+#box{
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    padding: 200px;
+    background-color: #fff;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    text-align: center;
+    z-index: 1000;
+}
+#overlay{
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+}
