@@ -11,29 +11,23 @@ const submit = document.getElementById("submit");
 const cancel = document.getElementById("closebtn");
 const editBox = document.getElementById("box");
 
-let cardToEdit = null;
+let cardToEditElement = null;
 
 function getBankInfo(cardnumber) {
     if (cardnumber.startsWith("60377015")) {
         return {
             className: "keshavarzi",
             logo: "../bank cart/src/img/keshavarzi.png",
-            bg: "../bank cart/src/img/all.png"
-        };
-
-} else if (cardnumber.startsWith("62802312")) {
+            bg: "../bank cart/src/img/all.png" };
+    } else if (cardnumber.startsWith("62802312")) {
         return {
             className: "maskan",
             logo: "../bank cart/src/img/maskan.png",
-            bg: "../bank cart/src/img/all.png"
-        };
-
-} else {
-        return {
-            className: "",
+            bg: "../bank cart/src/img/all.png" };
+    } else {
+        return { className: "",
             logo: "",
-            bg: ""
-        };
+            bg: "" };
     }
 }
 
@@ -42,28 +36,26 @@ addBtn.addEventListener("click", () => {
     let cvv2number = cvv2Num.value.trim();
     let date = expirationNum.value.trim();
 
-    if (cardnumber.length < 16) {
+    if (cardnumber.length !== 16) {
         alert("شماره کارت را با دقت وارد کنید");
         return;
     }
-
-    if (cvv2number.length < 3) {
+    if (cvv2number.length < 3 || cvv2number.length > 4) {
         alert("cvv2 را با دقت وارد کنید");
         return;
     }
 
-    if (date.length < 4) {
-        alert("تاریخ کارت را درست وارد کنید");
+if (date.length !== 4) {
+        alert("تاریخ کارت را با دقت وارد کنید");
         return;
     }
-
 
 const bank = getBankInfo(cardnumber);
 
     const newCard = document.createElement("div");
     newCard.classList.add("card-item");
 
-    if (bank.className) {
+    if (bank.className){
         newCard.classList.add(bank.className);
     }
 
@@ -90,50 +82,62 @@ newCard.innerHTML = `
         </div>
     `;
 
-
-carts.addEventListener('click', (e) => {
-    if(e.target.classList.contains('edit-btn')){
-        editNum.value = cardnumber;
-        editCvv2.value = cvv2number;
-        editDate.value = date;
-
-        document.getElementById('box').style.display = 'block';
-    }
-});
-
-submit.addEventListener("click", function (){
-
-    cardnumber.value = editNum;
-    cvv2number.value = editCvv2;
-    date.value = editDate;
-
-    editBox.style.display = "none";
-    return;
-});
-
-cancel.addEventListener("click" , function(){
-    editBox.style.display = "none";
-});
-
-
 carts.appendChild(newCard);
 
     cardNum.value = "";
     cvv2Num.value = "";
     expirationNum.value = "";
+    updateDelete();
 });
 
+carts.addEventListener('click', (e) => {
+    if (e.target.classList.contains('edit-btn')) {
+        cardToEditElement = e.target.closest('.card-item');
+
+        const currentNum = cardToEditElement.querySelector('.num-display').innerText;
+        const currentDate = cardToEditElement.querySelector('.date-display').innerText.replace('تاریخ انقضا: ', '');
+        const currentCvv = cardToEditElement.querySelector('.cvv-display').innerText.replace('CVV2: ', '');
+
+        editNum.value = currentNum;
+        editCvv2.value = currentCvv;
+
+        editDate.value = currentDate;editBox.style.display = 'block';
+    }
+});
+
+submit.addEventListener("click", function() {
+    if (cardToEditElement) {
+        const bank = getBankInfo(editNum.value);
+
+        cardToEditElement.querySelector('.num-display').innerText = editNum.value;
+        cardToEditElement.querySelector('.date-display').innerText = `تاریخ انقضا: ${editDate.value}`;
+        cardToEditElement.querySelector('.cvv-display').innerText = `CVV2: ${editCvv2.value}`;
+
+        cardToEditElement.className = 'card-item';
+        if (bank.className) cardToEditElement.classList.add(bank.className);
+
+    }
+
+editBox.style.display = "none";
+    cardToEditElement = null;
+});
+
+cancel.addEventListener("click", () => {
+    editBox.style.display = "none";
+    cardToEditElement = null;
+});
 
 function updateDelete() {
-    if(carts.children.length > 0){
-        deleteAllbtn.disabled = true;
-        deleteAllbtn.style.opacity = '1';
-    }else {
+    if (carts.children.length > 0) {
         deleteAllbtn.disabled = false;
+        deleteAllbtn.style.opacity = '1';
+    } else {
+        deleteAllbtn.disabled = true;
         deleteAllbtn.style.opacity = '0.5';
     }
 }
-deleteAllbtn.addEventListener("click" , () => {
+
+deleteAllbtn.addEventListener("click", () => {
     carts.innerHTML = '';
     updateDelete();
 });
