@@ -4,6 +4,12 @@ const expirationNum = document.getElementById("expirationNumber");
 const addBtn = document.querySelector(".confrim button");
 const carts = document.getElementById("cart");
 const deleteAllbtn = document.querySelector(".delete button");
+const editNum = document.getElementById("editCardNum");
+const editCvv2 = document.getElementById("editCvv");
+const editDate = document.getElementById("editDate");
+const submit = document.getElementById("submit");
+const cancel = document.getElementById("closebtn");
+const editBox = document.getElementById("box");
 
 let cardToEdit = null;
 
@@ -11,15 +17,15 @@ function getBankInfo(cardnumber) {
     if (cardnumber.startsWith("60377015")) {
         return {
             className: "keshavarzi",
-            logo: "../img/bg.jpg",
-            bg: "../img/all.png"
+            logo: "../bank cart/src/img/keshavarzi.png",
+            bg: "../bank cart/src/img/all.png"
         };
 
 } else if (cardnumber.startsWith("62802312")) {
         return {
             className: "maskan",
-            logo: "../img/maskan.png",
-            bg: "../img/all.png"
+            logo: "../bank cart/src/img/maskan.png",
+            bg: "../bank cart/src/img/all.png"
         };
 
 } else {
@@ -32,24 +38,25 @@ function getBankInfo(cardnumber) {
 }
 
 addBtn.addEventListener("click", () => {
-    const cardnumber = cardNum.value.trim();
-    const cvv2number = cvv2Num.value.trim();
-    const date = expirationNum.value.trim();
+    let cardnumber = cardNum.value.trim();
+    let cvv2number = cvv2Num.value.trim();
+    let date = expirationNum.value.trim();
 
-    if (cardnumber.length < 16 || cardnumber.length > 16) {
+    if (cardnumber.length < 16) {
         alert("شماره کارت را با دقت وارد کنید");
         return;
     }
 
-if (cvv2number.length < 3|| cvv2number.length > 4) {
+    if (cvv2number.length < 3) {
         alert("cvv2 را با دقت وارد کنید");
         return;
     }
 
-    if (date.length < 4 || date.length > 4) {
+    if (date.length < 4) {
         alert("تاریخ کارت را درست وارد کنید");
         return;
     }
+
 
 const bank = getBankInfo(cardnumber);
 
@@ -86,36 +93,26 @@ newCard.innerHTML = `
 
 carts.addEventListener('click', (e) => {
     if(e.target.classList.contains('edit-btn')){
-        const cardElement = e.target.closest('.card');
-        cardToEdit = cardElement;
+        editNum.value = cardnumber;
+        editCvv2.value = cvv2number;
+        editDate.value = date;
 
         document.getElementById('box').style.display = 'block';
     }
 });
 
-document.getElementById('submit').addEventListener('click', (e) => {
-    e.preventDefault();
+submit.addEventListener("click", function (){
 
-    const newNum = document.getElementById('editCardNum').value;
-    const newDate = document.getElementById('editDate').value;
-    const newCvv = document.getElementById('editCvv').value;
+    cardnumber.value = editNum;
+    cvv2number.value = editCvv2;
+    date.value = editDate;
 
-    if (cardToEdit) {
+    editBox.style.display = "none";
+    return;
+});
 
-        const numDisplay = cardToEdit.querySelector('.num-display');
-        const dateDisplay = cardToEdit.querySelector('.date-display');
-        const cvvDisplay = cardToEdit.querySelector('.cvv-display');
-
-        if (numDisplay) numDisplay.innerText = newNum;
-        if (dateDisplay) dateDisplay.innerText = `تاریخ: ${newDate}`;
-        if (cvvDisplay) cvvDisplay.innerText = `CVV2: ${newCvv}`;
-
-        document.getElementById('editCardNum').value = '';
-        document.getElementById('editDate').value = '';
-        document.getElementById('editCvv').value = '';
-
-    document.getElementById('box').style.display = 'none';
-    }
+cancel.addEventListener("click" , function(){
+    editBox.style.display = "none";
 });
 
 

@@ -16,13 +16,13 @@
                     <h2>اطلاعات کارت خود را وارد کنید</h1>
                 </div>
                 <div class="card-number">
-                    <input id="cardNumber" type="text" placeholder="شماره کارت خود را وارد کنید">
+                    <input id="cardNumber" type="text" maxlength="16" placeholder="شماره کارت خود را وارد کنید">
                 </div>
                 <div class="cvv2">
-                    <input id="cvv2Number" type="text" placeholder="cvv2 خود را وارد کنید">
+                    <input id="cvv2Number" type="text" maxlength="4" placeholder="cvv2 خود را وارد کنید">
                 </div>
                 <div class="expiration-date">
-                    <input id="expirationNumber" type="text" placeholder="تاریخ انقضا را وارد کنید">
+                    <input id="expirationNumber" maxlength="4" type="text" placeholder="تاریخ انقضا را وارد کنید">
                 </div>
                 <div class="clicks">
                     <div class="confrim">
@@ -34,14 +34,19 @@
                 </div>
             </div>
             <div id="cart"></div>
-            <div id="overlay"></div>
             <div id="box">
-                <input id="editCardNum" placeholder="شماره کارت جدید را وارد کنید">
-                <input id="editCvv" placeholder="cvv2 جدید را وارد کنید">
-                <input id="editDate" placeholder="تاریخ انقضا جدید را وارد کنید">
-
-                <button id="submit">تایید</button>
-                <button id="closebtn">انصراف</button>
+                <div class="head">
+                    <h2>اطلاعات خود را ویرایش کنید</h2>
+                </div>
+                <div class="top-box">
+                    <input id="editCardNum" placeholder="شماره کارت جدید را وارد کنید">
+                    <input id="editCvv" placeholder="cvv2 جدید را وارد کنید">
+                    <input id="editDate" placeholder="تاریخ انقضا جدید را وارد کنید">
+                </div>
+                <div class="down-box">
+                    <button id="submit">تایید</button>
+                    <button id="closebtn">انصراف</button>
+                </div>
             </div>
         </div>
     </div>
